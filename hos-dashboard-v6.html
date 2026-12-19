@@ -46,6 +46,9 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
 .nav-item.active{color:var(--green)}.nav-item .ico{font-size:20px;margin-bottom:2px}
 .speed-badge{text-align:center;font-size:12px;color:#888;margin-bottom:12px}
 .speed-badge b{color:var(--white);font-variant-numeric:tabular-nums}
+.page-view{display:none}
+.page-view.active{display:block}
+.placeholder{background:var(--gray);border-radius:14px;padding:18px;color:#aaa;font-size:14px}
 </style>
 </head>
 <body>
@@ -54,44 +57,62 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
     <div class="logo">A. <span>YEAGANOV</span></div>
     <div style="font-size:12px;color:#888" id="clock">--:--</div>
   </div>
-  <div class="status-ring-wrap">
-    <div class="status-ring" id="ring">
-      <div><div class="label" id="ringLabel">OFF DUTY</div><div class="sub" id="ringSub">Tap to start</div></div>
+  <section class="page-view active" id="hosView">
+    <div class="status-ring-wrap">
+      <div class="status-ring" id="ring">
+        <div><div class="label" id="ringLabel">OFF DUTY</div><div class="sub" id="ringSub">Tap to start</div></div>
+      </div>
     </div>
-  </div>
-  <div class="speed-badge">GPS speed: <b id="spd">--</b> mph</div>
-  <div class="hidden-warn" id="hiddenWarn">TAB HIDDEN — tracking paused. Keep this screen open while driving.</div>
-  <div class="btns">
-    <button class="btn" data-status="off" onclick="setStatus('off')">Off Duty</button>
-    <button class="btn" data-status="sleeper" onclick="setStatus('sleeper')">Sleeper</button>
-    <button class="btn" data-status="onduty" onclick="setStatus('onduty')">On Duty</button>
-    <button class="btn" data-status="driving" id="driveBtn" onclick="setStatus('driving')">Driving</button>
-  </div>
-  <div class="alert" id="breakAlert">30-MIN BREAK REQUIRED — 8 hours driving accumulated</div>
-  <div class="gauges">
-    <div class="gauge-card"><div class="name">Drive Left</div><div class="val" id="gDrive">11:00</div><div class="gauge-bar"><div class="fill" id="fDrive" style="width:100%"></div></div></div>
-    <div class="gauge-card"><div class="name">Shift Left</div><div class="val" id="gShift">14:00</div><div class="gauge-bar"><div class="fill" id="fShift" style="width:100%"></div></div></div>
-    <div class="gauge-card"><div class="name">Break In</div><div class="val" id="gBreak">8:00</div><div class="gauge-bar"><div class="fill" id="fBreak" style="width:100%"></div></div></div>
-    <div class="gauge-card"><div class="name">Cycle Left</div><div class="val" id="gCycle">60:00</div><div class="gauge-bar"><div class="fill" id="fCycle" style="width:100%"></div></div></div>
-  </div>
-  <div class="grid-wrap"><div class="grid-title">Today's Log</div><div class="log-grid" id="logGrid"></div></div>
-  <div class="info-row"><span class="k">Session drive</span><span class="v" id="iDrive">0:00</span></div>
-  <div class="info-row"><span class="k">Session on-duty</span><span class="v" id="iOnDuty">0:00</span></div>
-  <div class="info-row"><span class="k">Events logged</span><span class="v" id="iEvents">0</span></div>
-  <div class="info-row"><span class="k">7-day total</span><span class="v" id="iCycle">0:00</span></div>
+    <div class="speed-badge">GPS speed: <b id="spd">--</b> mph</div>
+    <div class="hidden-warn" id="hiddenWarn">TAB HIDDEN — tracking paused. Keep this screen open while driving.</div>
+    <div class="btns">
+      <button class="btn active" type="button" data-status="off" onclick="setStatus('off')">Off Duty</button>
+      <button class="btn" type="button" data-status="sleeper" onclick="setStatus('sleeper')">Sleeper</button>
+      <button class="btn" type="button" data-status="onduty" onclick="setStatus('onduty')">On Duty</button>
+      <button class="btn" type="button" data-status="driving" id="driveBtn" onclick="setStatus('driving')">Driving</button>
+    </div>
+    <div class="alert" id="breakAlert">30-MIN BREAK REQUIRED — 8 hours driving accumulated</div>
+    <div class="gauges">
+      <div class="gauge-card"><div class="name">Drive Left</div><div class="val" id="gDrive">11:00</div><div class="gauge-bar"><div class="fill" id="fDrive" style="width:100%"></div></div></div>
+      <div class="gauge-card"><div class="name">Shift Left</div><div class="val" id="gShift">14:00</div><div class="gauge-bar"><div class="fill" id="fShift" style="width:100%"></div></div></div>
+      <div class="gauge-card"><div class="name">Break In</div><div class="val" id="gBreak">8:00</div><div class="gauge-bar"><div class="fill" id="fBreak" style="width:100%"></div></div></div>
+      <div class="gauge-card"><div class="name">Cycle Left</div><div class="val" id="gCycle">60:00</div><div class="gauge-bar"><div class="fill" id="fCycle" style="width:100%"></div></div></div>
+    </div>
+  </section>
+  <section class="page-view" id="logsView">
+    <div class="grid-wrap"><div class="grid-title">Today's Log</div><div class="log-grid" id="logGrid"></div></div>
+    <div class="info-row"><span class="k">Session drive</span><span class="v" id="iDrive">0:00</span></div>
+    <div class="info-row"><span class="k">Session on-duty</span><span class="v" id="iOnDuty">0:00</span></div>
+    <div class="info-row"><span class="k">Events logged</span><span class="v" id="iEvents">0</span></div>
+    <div class="info-row"><span class="k">7-day total</span><span class="v" id="iCycle">0:00</span></div>
+  </section>
+  <section class="page-view" id="fuelView">
+    <div class="placeholder">Fuel tracking is not available yet.</div>
+  </section>
+  <section class="page-view" id="settingsView">
+    <div class="placeholder">Driving can start when GPS speed reaches 5 mph.</div>
+  </section>
   <div class="nav">
-    <button class="nav-item active"><div class="ico">⏱</div>HOS</button>
-    <button class="nav-item"><div class="ico">📊</div>Logs</button>
-    <button class="nav-item"><div class="ico">⛽</div>Fuel</button>
-    <button class="nav-item"><div class="ico">⚙️</div>Settings</button>
+    <button class="nav-item active" type="button" data-view="hos" aria-pressed="true" onclick="setView('hos')"><div class="ico">⏱</div>HOS</button>
+    <button class="nav-item" type="button" data-view="logs" aria-pressed="false" onclick="setView('logs')"><div class="ico">📊</div>Logs</button>
+    <button class="nav-item" type="button" data-view="fuel" aria-pressed="false" onclick="setView('fuel')"><div class="ico">⛽</div>Fuel</button>
+    <button class="nav-item" type="button" data-view="settings" aria-pressed="false" onclick="setView('settings')"><div class="ico">⚙️</div>Settings</button>
   </div>
 </div>
 <script>
-const LIMITS={drive:660,shift:840,break:480,cycle:3600);
-let state={status:'off',events:[],sessionStart:null,driveMin:0,onDutyMin:0,breakAccum:0,cycleMin:0,lastTick:Date.now(),adverse:false,gpsSpeed:0);
+const LIMITS={drive:660,shift:840,break:480,cycle:3600};
+let state={status:'off',events:[],sessionStart:null,driveMin:0,onDutyMin:0,breakAccum:0,cycleMin:0,lastTick:Date.now(),adverse:false,gpsSpeed:0};
 const $=id=>document.getElementById(id);
 function fmt(m){m=Math.max(0,Math.floor(m));const h=Math.floor(m/60),mm=m%60;return h+':'+(mm<10?'0':'')+mm;}
 function now(){return Date.now();}
+function setView(view){
+  document.querySelectorAll('.page-view').forEach(section=>section.classList.toggle('active',section.id===view+'View'));
+  document.querySelectorAll('.nav-item').forEach(button=>{
+    const active=button.dataset.view===view;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+}
 function setStatus(s){
   if(s==='driving'&&state.gpsSpeed<5)return;
   const t=now();
@@ -105,10 +126,10 @@ function setStatus(s){
   state.status=s;
   state.events.push({status:s,t});
   document.querySelectorAll('.btn').forEach(b=>b.classList.toggle('active',b.dataset.status===s));
-  const ring=$('ring'),rl=$('ringLabel'),rs=$('ringSub);
-  ring.className='status-ring'+(s==='driving'?' driving':);
+  const ring=$('ring'),rl=$('ringLabel'),rs=$('ringSub');
+  ring.className='status-ring'+(s==='driving'?' driving':'');
   rl.textContent=s==='off'?'OFF DUTY':s==='sleeper'?'SLEEPER BERTH':s==='onduty'?'ON DUTY':'DRIVING';
-  rs.textContent=new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit});
+  rs.textContent=new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   if(s==='driving'&&!state.sessionStart)state.sessionStart=t;
   render();
 }
@@ -128,19 +149,19 @@ function tick(){
 function render(){
   const dl=LIMITS.drive-state.driveMin,sl=LIMITS.shift-state.onDutyMin,bl=LIMITS.break-state.breakAccum,cl=LIMITS.cycle-state.cycleMin;
   setG('gDrive','fDrive',dl);setG('gShift','fShift',sl);setG('gBreak','fBreak',bl);setG('gCycle','fCycle',cl);
-  const ba=$('breakAlert');ba.classList.toggle('show',state.breakAccum>=LIMITS.break&&state.status==='driving);
-  const hrs=new Date().getHours();$('clock').textContent=hrs+':'+(new Date().getMinutes()<10?'0':'')+new Date().getMinutes());
+  const ba=$('breakAlert');ba.classList.toggle('show',state.breakAccum>=LIMITS.break&&state.status==='driving');
+  const hrs=new Date().getHours();$('clock').textContent=hrs+':'+(new Date().getMinutes()<10?'0':'')+new Date().getMinutes();
   buildGrid();updateInfo();
-  const db=$('driveBtn);
+  const db=$('driveBtn');
   db.disabled=state.gpsSpeed<5&&state.status!=='driving';
   db.title=state.gpsSpeed<5?'Speed must be 5+ mph to start driving':'';
 }
 function setG(id,fid,m){
   const el=$(id);el.textContent=fmt(m);
-  el.className='val'+(m<=15&&m>0?' warning':m<=0?' critical':);
+  el.className='val'+(m<=15&&m>0?' warning':m<=0?' critical':'');
   const pct=Math.max(0,Math.min(100,(m/(id==='gDrive'?11:id==='gShift'?14:id==='gBreak'?8:60))*100));
   $(fid).style.width=pct+'%';
-  $(fid).className='fill'+(m<=15&&m>0?' warning':m<=0?' critical':);
+  $(fid).className='fill'+(m<=15&&m>0?' warning':m<=0?' critical':'');
 }
 function buildGrid(){
   const g=$('logGrid');g.innerHTML='';
@@ -170,14 +191,14 @@ let wakeLock=null;
 async function requestWakeLock(){try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}catch(e){}}
 requestWakeLock();
 document.addEventListener('visibilitychange',async()=>{
-  const b=$('hiddenWarn);
+  const b=$('hiddenWarn');
   if(document.hidden){b.classList.add('show');}else{b.classList.remove('show');if(wakeLock===null)requestWakeLock();}
 });
 if(navigator.geolocation){
   navigator.geolocation.watchPosition(pos=>{
     const ms=pos.coords.speed||0;
     state.gpsSpeed=ms*2.23694;
-    const el=$('spd);
+    const el=$('spd');
     el.textContent=state.gpsSpeed.toFixed(1);
     render();
   },err=>{$('spd').textContent='off'},{enableHighAccuracy:true,maximumAge:2000});
